@@ -1,0 +1,136 @@
+{
+  "validation": {
+    "n_samples": 3645,
+    "date_range": [
+      "2022-01-03",
+      "2022-12-23"
+    ],
+    "classification": {
+      "accuracy": 0.501,
+      "baseline_majority_accuracy": 0.5257,
+      "f1_up": 0.5234,
+      "roc_auc": 0.498,
+      "brier": 0.2516,
+      "brier_baseline": 0.2494,
+      "log_loss": 0.6963,
+      "share_up_actual_pct": 52.6,
+      "share_up_predicted_pct": 52.2
+    },
+    "regression": {
+      "mae_pct": 2.789,
+      "mae_zero_forecast_pct": 2.787,
+      "rmse_pct": 3.724,
+      "directional_accuracy": 0.5188,
+      "rank_ic_spearman": 0.0048,
+      "mean_abs_prediction_pct": 0.451
+    },
+    "signal_buckets": {
+      "BUY": {
+        "n": 309,
+        "share_pct": 8.5,
+        "mean_fwd_ret_pct": 0.305,
+        "pct_up": 58.3
+      },
+      "HOLD": {
+        "n": 3039,
+        "share_pct": 83.4,
+        "mean_fwd_ret_pct": -0.025,
+        "pct_up": 51.5
+      },
+      "SELL": {
+        "n": 297,
+        "share_pct": 8.1,
+        "mean_fwd_ret_pct": 0.779,
+        "pct_up": 57.6
+      }
+    },
+    "buy_minus_sell_mean_fwd_ret_pct": -0.474
+  },
+  "test": {
+    "n_samples": 7275,
+    "date_range": [
+      "2023-01-02",
+      "2024-12-20"
+    ],
+    "classification": {
+      "accuracy": 0.4942,
+      "baseline_majority_accuracy": 0.5556,
+      "f1_up": 0.4595,
+      "roc_auc": 0.5055,
+      "brier": 0.2517,
+      "brier_baseline": 0.2475,
+      "log_loss": 0.6967,
+      "share_up_actual_pct": 55.6,
+      "share_up_predicted_pct": 38.0
+    },
+    "regression": {
+      "mae_pct": 2.259,
+      "mae_zero_forecast_pct": 2.273,
+      "rmse_pct": 3.001,
+      "directional_accuracy": 0.5435,
+      "rank_ic_spearman": 0.0063,
+      "mean_abs_prediction_pct": 0.269
+    },
+    "signal_buckets": {
+      "BUY": {
+        "n": 291,
+        "share_pct": 4.0,
+        "mean_fwd_ret_pct": 0.905,
+        "pct_up": 60.5
+      },
+      "HOLD": {
+        "n": 6434,
+        "share_pct": 88.4,
+        "mean_fwd_ret_pct": 0.359,
+        "pct_up": 55.1
+      },
+      "SELL": {
+        "n": 550,
+        "share_pct": 7.6,
+        "mean_fwd_ret_pct": 0.541,
+        "pct_up": 58.2
+      }
+    },
+    "buy_minus_sell_mean_fwd_ret_pct": 0.364,
+    "by_member": {
+      "hgb": {
+        "roc_auc": 0.5038,
+        "accuracy": 0.4984
+      },
+      "rf": {
+        "roc_auc": 0.5112,
+        "accuracy": 0.5089
+      },
+      "lr": {
+        "roc_auc": 0.4979,
+        "accuracy": 0.4748
+      },
+      "ensemble": {
+        "roc_auc": 0.5055,
+        "accuracy": 0.4942
+      }
+    },
+    "accuracy_by_year": {
+      "2023": 0.4931,
+      "2024": 0.4953
+    },
+    "accuracy_by_ticker": {
+      "DIVISLAB.NS": 0.4639,
+      "DRREDDY.NS": 0.4639,
+      "HDFCBANK.NS": 0.5381,
+      "HINDUNILVR.NS": 0.466,
+      "ICICIBANK.NS": 0.5155,
+      "INFY.NS": 0.5134,
+      "ITC.NS": 0.5052,
+      "KOTAKBANK.NS": 0.534,
+      "NESTLEIND.NS": 0.4907,
+      "NTPC.NS": 0.4887,
+      "ONGC.NS": 0.4495,
+      "RELIANCE.NS": 0.4227,
+      "SUNPHARMA.NS": 0.4763,
+      "TCS.NS": 0.5567,
+      "WIPRO.NS": 0.5278
+    },
+    "accuracy_by_ticker_mean": 0.4942
+  }
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pri-Dict</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Pri-Dict</h1>
+      <p class="tag">AI-Based Market Analysis and Decision Support System</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="controls" class="controls" autocomplete="off">
+      <label>Stock
+        <select id="stockSelect"></select>
+      </label>
+      <label>…or type any ticker
+        <input id="tickerInput" type="text" placeholder="e.g. TCS, INFY.NS, AAPL" maxlength="20" spellcheck="false">
+      </label>
+      <label>Analyze as of <span class="opt">(optional backtest date — leave empty for newest data)</span>
+        <input id="asOf" type="date">
+      </label>
+      <button type="submit" id="go">Analyze</button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="banners"></div>
+
+    <section id="results" hidden>
+
+      <!-- ============== AI FORECAST (headline section) ============== -->
+      <article class="card wide forecast" id="forecast">
+        <div class="chart-head">
+          <h2 class="hero">AI Forecast — Next 5 Trading Days <span class="sub" id="forecastFor"></span></h2>
+          <span class="badge sm" id="fcBadge"></span>
+        </div>
+        <p class="note strongnote" id="fcDataNote"></p>
+
+        <div class="fc-grid">
+          <div class="fc-tile"><span class="fc-label">Latest available market date</span><span class="fc-value" id="fcAsOf">—</span></div>
+          <div class="fc-tile"><span class="fc-label">Latest / current price</span><span class="fc-value" id="fcLast">—</span></div>
+          <div class="fc-tile"><span class="fc-label">Forecast period</span><span class="fc-value" id="fcPeriod">—</span></div>
+          <div class="fc-tile"><span class="fc-label">Forecast end date</span><span class="fc-value" id="fcEndDate">—</span></div>
+          <div class="fc-tile"><span class="fc-label">Expected 5-day return</span><span class="fc-value" id="fcRet">—</span></div>
+          <div class="fc-tile"><span class="fc-label">Predicted 5-day price</span><span class="fc-value" id="fcPrice">—</span></div>
+          <div class="fc-tile"><span class="fc-label">Probability UP</span><span class="fc-value" id="fcProbUp">—</span></div>
+          <div class="fc-tile"><span class="fc-label">Decision</span><span class="fc-value" id="fcDecision">—</span></div>
+        </div>
+
+        <h3 class="sub-head">Forecast graph — historical price and 5-trading-day endpoint forecast</h3>
+        <div class="legend" id="fcLegend"></div>
+        <div class="chart-wrap">
+          <svg id="fcChart" viewBox="0 0 900 300" role="img"
+               aria-label="Historical price with a dashed forecast path to the 5-trading-day endpoint"></svg>
+        </div>
+        <p class="note" id="fcDates"></p>
+        <p class="note" id="fcMethod"></p>
+      </article>
+
+      <div class="grid">
+        <article class="card decision" id="cardDecision">
+          <h2>Decision <span class="sub" id="decisionFor"></span></h2>
+          <div class="badge-row">
+            <span class="badge" id="badge"></span>
+            <span class="strength" id="strength"></span>
+          </div>
+          <div class="gauge" aria-label="Probability the price is higher">
+            <div class="gauge-bar">
+              <span class="tick" style="left:45%"></span>
+              <span class="tick" style="left:55%"></span>
+              <span class="marker" id="marker"></span>
+            </div>
+            <div class="gauge-scale"><span>0%</span><span>SELL ≤45%</span><span>BUY ≥55%</span><span>100%</span></div>
+          </div>
+          <dl class="kv">
+            <dt>P(price up in <span id="hz">5</span> days)</dt><dd id="pUp"></dd>
+            <dt>Confidence in that direction</dt><dd id="conf"></dd>
+            <dt>Model agreement</dt><dd id="agree"></dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h2>Price forecast</h2>
+          <dl class="kv">
+            <dt>Last close</dt><dd id="last"></dd>
+            <dt>Expected <span id="hz2">5</span>-day move</dt><dd id="expRet"></dd>
+            <dt>Implied price</dt><dd id="predPx"></dd>
+            <dt>Typical error</dt><dd id="err"></dd>
+          </dl>
+          <p class="note">The expected move is usually far smaller than the typical error, so treat it as a lean, not a target.</p>
+        </article>
+
+        <article class="card">
+          <h2>Risk</h2>
+          <div class="badge-row"><span class="pill" id="riskPill"></span></div>
+          <dl class="kv">
+            <dt>Annualised volatility</dt><dd id="vol"></dd>
+            <dt>1-day VaR 95% / CVaR</dt><dd id="var1"></dd>
+            <dt>21-day VaR 95% / CVaR (MC)</dt><dd id="var21"></dd>
+            <dt>Max drawdown (1y)</dt><dd id="mdd"></dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h2>Market state</h2>
+          <div class="badge-row"><span class="pill" id="regimePill"></span></div>
+          <dl class="kv">
+            <dt>RSI (14)</dt><dd id="rsi"></dd>
+            <dt>MACD histogram</dt><dd id="macd"></dd>
+            <dt>5-day / 21-day return</dt><dd id="rets"></dd>
+            <dt>BB position</dt><dd id="bb"></dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h2>News sentiment</h2>
+          <div id="sentBody"><p class="note">Loading…</p></div>
+        </article>
+
+        <article class="card" id="cardRealized" hidden>
+          <h2>What actually happened</h2>
+          <div id="realizedBody"></div>
+        </article>
+      </div>
+
+      <!-- ============== HISTORICAL (observed data, NOT a prediction) ============== -->
+      <article class="card wide">
+        <div class="chart-head">
+          <h2>Historical Market Trend <span class="sub" id="chartFor"></span></h2>
+          <button type="button" id="toggleTable" class="ghost">Show table</button>
+        </div>
+        <p class="note strongnote" id="histNote"></p>
+        <div class="legend" id="legend"></div>
+        <div class="chart-wrap" id="chartWrap">
+          <svg id="chart" viewBox="0 0 900 320" role="img" aria-label="Historical price chart"></svg>
+          <div id="tip" class="tip" hidden></div>
+        </div>
+        <div id="tableWrap" hidden></div>
+      </article>
+
+      <article class="card wide">
+        <h2>What is pushing the signal</h2>
+        <div id="drivers"></div>
+      </article>
+    </section>
+
+    <!-- ============== MODEL EVALUATION (2022–2024 validation / test periods live here) ============== -->
+    <section class="card wide" id="aboutModel" hidden>
+      <h2>Historical model evaluation</h2>
+      <p class="note strongnote">All dates in this section are historical validation / test periods used to measure the
+        model. They are backtest windows, not the forecast dates shown above.</p>
+      <div id="modelBody"></div>
+      <div id="evidenceBox" hidden>
+        <h3 class="sub-head">What similar signals did historically</h3>
+        <p id="evidence" class="note big"></p>
+      </div>
+    </section>
+
+    <p class="disclaimer" id="disclaimer"></p>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "name": "Pri-Dict pooled direction + return models",
+  "trained_utc": "2026-11-01 14:39:48",
+  "horizon_days": 5,
+  "features": [
+    "ret_1",
+    "ret_2",
+    "ret_3",
+    "ret_5",
+    "ret_10",
+    "ret_21",
+    "ret_63",
+    "vol_5",
+    "vol_10",
+    "vol_21",
+    "vol_63",
+    "vol_ratio_5_21",
+    "rsi_14",
+    "macd_norm",
+    "macd_signal_norm",
+    "macd_hist_norm",
+    "px_sma_10",
+    "px_sma_20",
+    "px_sma_50",
+    "px_sma_100",
+    "sma20_sma50",
+    "sma50_sma100",
+    "ema12_ema26",
+    "bb_pos",
+    "bb_width",
+    "dist_high_126",
+    "dist_low_126",
+    "regime"
+  ],
+  "tickers": [
+    "DIVISLAB.NS",
+    "DRREDDY.NS",
+    "HDFCBANK.NS",
+    "HINDUNILVR.NS",
+    "ICICIBANK.NS",
+    "INFY.NS",
+    "ITC.NS",
+    "KOTAKBANK.NS",
+    "NESTLEIND.NS",
+    "NTPC.NS",
+    "ONGC.NS",
+    "RELIANCE.NS",
+    "SUNPHARMA.NS",
+    "TCS.NS",
+    "WIPRO.NS"
+  ],
+  "data_range": [
+    "2018-09-14",
+    "2024-12-20"
+  ],
+  "data_source": "bundled snapshot (Close prices from the original notebook run)",
+  "splits": {
+    "val_start": "2022-01-01",
+    "test_start": "2023-01-01"
+  },
+  "deployed_fit": "train+val (test period never fitted)",
+  "winsor_bounds": [
+    -0.10837270808507873,
+    0.12306458263170372
+  ],
+  "typical_error_pct": 2.259,
+  "versions": {
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "joblib": "1.6.0"
+  },
+  "models": {
+    "classifier": "VotingClassifier(soft): HistGradientBoosting + RandomForest + LogisticRegression",
+    "regressor": "VotingRegressor: HistGradientBoosting + RandomForest"
+  },
+  "top_features_rf": {
+    "sma20_sma50": 0.0755,
+    "macd_hist_norm": 0.0669,
+    "vol_63": 0.0654,
+    "sma50_sma100": 0.0542,
+    "dist_high_126": 0.0473,
+    "vol_10": 0.0465,
+    "macd_signal_norm": 0.0461,
+    "bb_width": 0.0461,
+    "vol_21": 0.0432,
+    "ret_63": 0.043
+  }
+}

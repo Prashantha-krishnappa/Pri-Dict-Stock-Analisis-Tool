@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pri-Dict</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Pri-Dict</h1>
+      <p class="tag">AI-Based Market Analysis and Decision Support System</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="controls" class="controls" autocomplete="off">
+      <label>Stock
+        <select id="stockSelect"></select>
+      </label>
+      <label>…or type any ticker
+        <input id="tickerInput" type="text" placeholder="e.g. TCS, INFY.NS, AAPL" maxlength="20" spellcheck="false">
+      </label>
+      <label>Analyze as of <span class="opt">(optional backtest date)</span>
+        <input id="asOf" type="date">
+      </label>
+      <button type="submit" id="go">Analyze</button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="banners"></div>
+
+    <section id="results" hidden>
+      <div class="grid">
+        <article class="card decision" id="cardDecision">
+          <h2>Decision <span class="sub" id="decisionFor"></span></h2>
+          <div class="badge-row">
+            <span class="badge" id="badge"></span>
+            <span class="strength" id="strength"></span>
+          </div>
+          <div class="gauge" aria-label="Probability the price is higher">
+            <div class="gauge-bar">
+              <span class="tick" style="left:45%"></span>
+              <span class="tick" style="left:55%"></span>
+              <span class="marker" id="marker"></span>
+            </div>
+            <div class="gauge-scale"><span>0%</span><span>SELL ≤45%</span><span>BUY ≥55%</span><span>100%</span></div>
+          </div>
+          <dl class="kv">
+            <dt>P(price up in <span id="hz">5</span> days)</dt><dd id="pUp"></dd>
+            <dt>Confidence in that direction</dt><dd id="conf"></dd>
+            <dt>Model agreement</dt><dd id="agree"></dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h2>Price forecast</h2>
+          <dl class="kv">
+            <dt>Last close</dt><dd id="last"></dd>
+            <dt>Expected <span id="hz2">5</span>-day move</dt><dd id="expRet"></dd>
+            <dt>Implied price</dt><dd id="predPx"></dd>
+            <dt>Typical error</dt><dd id="err"></dd>
+          </dl>
+          <p class="note">The expected move is usually far smaller than the typical error, so treat it as a lean, not a target.</p>
+        </article>
+
+        <article class="card">
+          <h2>Risk</h2>
+          <div class="badge-row"><span class="pill" id="riskPill"></span></div>
+          <dl class="kv">
+            <dt>Annualised volatility</dt><dd id="vol"></dd>
+            <dt>1-day VaR 95% / CVaR</dt><dd id="var1"></dd>
+            <dt>21-day VaR 95% / CVaR (MC)</dt><dd id="var21"></dd>
+            <dt>Max drawdown (1y)</dt><dd id="mdd"></dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h2>Market state</h2>
+          <div class="badge-row"><span class="pill" id="regimePill"></span></div>
+          <dl class="kv">
+            <dt>RSI (14)</dt><dd id="rsi"></dd>
+            <dt>MACD histogram</dt><dd id="macd"></dd>
+            <dt>5-day / 21-day return</dt><dd id="rets"></dd>
+            <dt>BB position</dt><dd id="bb"></dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h2>News sentiment</h2>
+          <div id="sentBody"><p class="note">Loading…</p></div>
+        </article>
+
+        <article class="card" id="cardRealized" hidden>
+          <h2>What actually happened</h2>
+          <div id="realizedBody"></div>
+        </article>
+      </div>
+
+      <article class="card wide">
+        <div class="chart-head">
+          <h2>Price, moving averages and Bollinger band <span class="sub" id="chartFor"></span></h2>
+          <button type="button" id="toggleTable" class="ghost">Show table</button>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="chart-wrap" id="chartWrap">
+          <svg id="chart" viewBox="0 0 900 320" role="img" aria-label="Price chart"></svg>
+          <div id="tip" class="tip" hidden></div>
+        </div>
+        <div id="tableWrap" hidden></div>
+      </article>
+
+      <div class="grid two">
+        <article class="card">
+          <h2>What similar signals did historically</h2>
+          <p id="evidence" class="note big"></p>
+          <p class="note" id="skill"></p>
+        </article>
+        <article class="card">
+          <h2>What is pushing the signal</h2>
+          <div id="drivers"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card wide" id="aboutModel" hidden>
+      <h2>About the model</h2>
+      <div id="modelBody"></div>
+    </section>
+
+    <p class="disclaimer" id="disclaimer"></p>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

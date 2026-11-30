@@ -1,0 +1,11 @@
+# Pri-Dict runtime dependencies (minimum versions; see requirements-tested.txt for the exact set used to build/test)
+flask>=3.0
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+joblib>=1.3
+requests>=2.31
+# Live market data. The app still runs without it (falls back to the bundled 2018-2024 snapshot).
+yfinance>=0.2.40
+# Tests
+pytest>=8.0
